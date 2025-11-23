@@ -1,0 +1,120 @@
+<!doctype html>
+<html ng-app="parkingApp" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — SmartParking</title>
+
+  <!-- Bootstrap & icons (load first) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <!-- Combined theme (neutralizer + dark neon) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body ng-controller="AuthCtrl as vm" style="position:relative; min-height:100vh;">
+
+  <!-- decorative neon orbs -->
+  <div class="neon-orbs" aria-hidden="true">
+    <div class="neon-orb cyan"></div>
+    <div class="neon-orb magenta"></div>
+  </div>
+
+  <!-- NAVBAR — replace existing <nav> block in all pages with this -->
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+     <a class="navbar-brand fw-bold" href="index.html">🚗 Smart Parking</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+            aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="main-nav-list">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="parking.html">Find Parking</a></li>
+        <li class="nav-item"><a class="nav-link" href="reservations.html">My Reservations</a></li>
+        <li class="nav-item"><a class="nav-link" href="help.html">Help</a></li>        <!-- ← Help link -->
+      </ul>
+
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item me-2"><a class="nav-link btn btn-outline-light px-3 rounded-pill" href="parking.html">Find</a></li>
+        <li class="nav-item"><a class="nav-link btn btn-warning px-3 rounded-pill" href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+
+        <div class="card glass shadow-sm border-0" style="overflow:hidden;">
+          <div class="card-body p-4">
+            <!-- header -->
+            <div class="text-center mb-3">
+              <div class="auth-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="#071025" viewBox="0 0 24 24">
+                  <path d="M12 2L3 6v6c0 5 3 9 9 10 6-1 9-5 9-10V6l-9-4zM7 9a1 1 0 000 2h10a1 1 0 100-2H7z"/>
+                </svg>
+              </div>
+              <h3 class="mt-3 mb-1" style="font-weight:800;letter-spacing:-0.3px;">Welcome back</h3>
+              <p class="mb-0 small-muted">Sign in to continue to Smart Parking</p>
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.03)">
+
+            <!-- form view -->
+            <form ng-if="!vm.user" ng-submit="vm.login()" autocomplete="on" novalidate>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" ng-model="vm.email" required placeholder="you@domain.com" />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" ng-model="vm.name" required placeholder="Your full name" />
+              </div>
+
+              <div class="d-grid gap-2 mb-2">
+                <button type="submit" class="btn btn-primary btn-lg">Login</button>
+              </div>
+
+              <div class="text-center mt-2">
+                <small class="small-muted">By logging in you agree to our <a href="#" style="color:var(--neon-cyan)">Terms</a></small>
+              </div>
+            </form>
+
+            <!-- logged-in view -->
+            <div ng-if="vm.user" class="text-center">
+              <h5 class="mt-2">Welcome, {{vm.user.name}} 👋</h5>
+              <p class="small-muted">{{vm.user.email}}</p>
+              <a href="reservations.html" class="btn btn-success w-100 mb-2">View My Reservations</a>
+              <button class="btn btn-outline-danger w-100" ng-click="vm.logout()">Logout</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- small footer card -->
+        <div class="text-center mt-3">
+          <small class="small-muted">© Smart Parking — Park Smarter Every Day</small>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-auto"></footer>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/ui.js"></script>
+</body>
+</html>

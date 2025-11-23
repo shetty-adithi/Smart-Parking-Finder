@@ -1,0 +1,169 @@
+<!doctype html>
+<html ng-app="parkingApp" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Reservations — SmartParking</title>
+
+  <!-- Bootstrap & icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="assets/css/style.css">               <!-- your original -->
+  <link rel="stylesheet" href="assets/css/dark-theme-style.css">   <!-- dark neon theme (optional) -->
+
+  <style>
+    /* Page-specific tweaks */
+    .reservations-header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin-bottom:18px;
+    }
+    .reservations-title{ font-weight:800; letter-spacing:-0.3px; color:#e6eef6; }
+    .empty-cta a{ color: var(--neon-cyan); font-weight:700; text-decoration:underline; }
+    .reservation-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+      border-radius:12px;
+      padding:14px;
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .reservation-card:hover{ transform: translateY(-6px); box-shadow: 0 18px 60px rgba(0,0,0,0.6); }
+    .res-meta{ color: var(--muted); font-size:0.92rem; }
+    .res-actions .btn{ min-width:110px; }
+    .res-empty{ color:var(--muted); background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent); border:1px solid rgba(255,255,255,0.02); padding:18px; border-radius:12px; }
+    .paid-badge { background: linear-gradient(90deg,#00c48c,#00e6ff); color:#021f18; font-weight:800; padding:6px 10px; border-radius:999px; display:inline-block; }
+    .payment-ref { color: var(--muted); font-size:0.9rem; }
+  </style>
+</head>
+<body ng-controller="ResCtrl as vm" class="dark-theme" style="position:relative; min-height:100vh;">
+
+  <!-- optional neon orbs -->
+  <div class="neon-orbs" aria-hidden="true">
+    <div class="neon-orb cyan"></div>
+    <div class="neon-orb magenta"></div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark custom-navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">🚗 Smart Parking</a>
+
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+            aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="main-nav-list">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="parking.html">Find Parking</a></li>
+        <li class="nav-item"><a class="nav-link" href="reservations.html">My Reservations</a></li>
+        <li class="nav-item"><a class="nav-link" href="help.html">Help</a></li>        <!-- ← Help link -->
+      </ul>
+
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item me-2"><a class="nav-link btn btn-outline-light px-3 rounded-pill" href="parking.html">Find</a></li>
+        <li class="nav-item"><a class="nav-link btn btn-warning px-3 rounded-pill" href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <main class="container py-4">
+    <div class="reservations-header">
+      <div>
+        <h2 class="reservations-title mb-0">My Reservations</h2>
+        <div class="res-meta mt-1">Manage your upcoming reservations and payments</div>
+      </div>
+
+      <div class="d-flex gap-2 align-items-center">
+        <a class="btn btn-outline-light" href="parking.html"><i class="fa-solid fa-search me-2"></i>Find more</a>
+        <button class="btn btn-primary" ng-click="vm.loadReservations()"><i class="fa-solid fa-arrows-rotate me-2"></i>Refresh</button>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div ng-if="vm.reservations.length===0" class="res-empty mb-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <strong>No reservations yet</strong>
+          <div class="res-meta">You haven't reserved any parking spots. Find a spot and reserve it for worry-free parking.</div>
+        </div>
+        <div>
+          <a class="btn btn-primary" href="parking.html"><i class="fa-solid fa-ticket me-2"></i>Reserve now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reservations list -->
+    <div class="row g-3">
+      <div class="col-12" ng-repeat="r in vm.reservations | orderBy:'-ts' track by r.id">
+        <div class="reservation-card d-flex justify-content-between align-items-center">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--neon-magenta),var(--neon-cyan));display:flex;align-items:center;justify-content:center;color:#071025;font-weight:800;">
+                <i class="fa-solid fa-parking"></i>
+              </div>
+              <div>
+                <div style="font-weight:800;color:#e6eef6;">{{r.name}}</div>
+                <div class="res-meta">{{r.area}} • ₹{{r.price}} • {{r.ts | date:'short'}}</div>
+
+                <!-- payment status (small inline) -->
+                <div style="margin-top:6px;">
+                  <span ng-if="r.paid" class="paid-badge" aria-label="Paid">Paid</span>
+                  <span ng-if="!r.paid" class="small-muted">Payment status: Unpaid</span>
+                  <div ng-if="r.paid" class="payment-ref mt-1">Ref: <strong style="color:var(--text)">{{r.paymentRef}}</strong> • <small class="small-muted">{{r.paidAt | date:'short'}}</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="res-actions d-flex align-items-center gap-2">
+            <a class="btn btn-outline-light" href="parking.html#{{r.spotId}}"><i class="fa-solid fa-location-dot me-1"></i>View</a>
+
+            <!-- Pay button shown only when not paid -->
+            <a ng-if="!r.paid" class="btn btn-primary" ng-href="payment.html?resId={{r.id}}">
+              <i class="fa-solid fa-credit-card me-1"></i>Pay
+            </a>
+
+            <!-- When paid: show receipt (opens payment page which shows the receipt) -->
+            <a ng-if="r.paid" class="btn btn-outline-light" ng-href="payment.html?resId={{r.id}}">
+              <i class="fa-solid fa-receipt me-1"></i>Receipt
+            </a>
+
+            <button class="btn btn-danger" ng-click="vm.cancelReservation(r.id)"><i class="fa-solid fa-xmark me-1"></i>Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- small footer note -->
+    <div class="mt-4 text-center" style="color:var(--muted);">
+      <small>Tip: pay for reservations that you plan to use to guarantee your spot.</small>
+    </div>
+  </main>
+
+  <footer class="text-center py-3" style="color:var(--muted);">
+    <small>© Smart Parking Tracker — Park Smarter Every Day</small>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/ui.js"></script>
+
+  <!-- ensure vm.loadReservations runs on page load -->
+  <script>
+    angular.element(document).ready(function(){
+      const el = document.querySelector('[ng-controller="ResCtrl as vm"], [ng-controller="ResCtrl"]') || document.querySelector('[ng-controller]');
+      if(el){
+        const scope = angular.element(el).scope();
+        if(scope && scope.vm && typeof scope.vm.loadReservations === 'function') {
+          scope.$applyAsync(scope.vm.loadReservations);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

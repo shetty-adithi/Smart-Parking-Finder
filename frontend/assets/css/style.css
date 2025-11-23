@@ -1,0 +1,209 @@
+/* assets/css/style.css
+   Neon glass theme — high contrast, accessible, animations
+*/
+
+/* ---------- Theme tokens ---------- */
+:root{
+  --bg: #071025;
+  --bg-2: #04111a;
+  --glass: rgba(255,255,255,0.03);
+  --muted: #9fb0c3;
+  --text: #eaf6ff;
+  --text-dim: #c6d7e6;
+
+  --neon-cyan: #00e6ff;
+  --neon-magenta: #ff3ecf;
+  --neon-rose: #ff5a75;
+  --available: #00ff9c;
+  --reserved: #ffd44d;
+  --occupied: #ff5a75;
+
+  --glass-border: rgba(255,255,255,0.06);
+  --glass-shadow: 0 12px 40px rgba(3,12,20,0.6);
+  --focus-ring: rgba(0,230,255,0.12);
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+html,body { height:100%; margin:0; padding:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; background: radial-gradient(1200px 600px at 10% 10%, rgba(0,230,255,0.03), transparent 10%), radial-gradient(900px 500px at 90% 85%, rgba(255,62,207,0.02), transparent 12%), linear-gradient(180deg,var(--bg),var(--bg-2)); color:var(--text); }
+
+/* Helper */
+.container { max-width:1140px; margin:0 auto; padding:0 18px; }
+
+/* ---------- Neon orbs (decor) ---------- */
+.neon-orbs { position:fixed; inset:0; pointer-events:none; z-index:0; }
+.neon-orb { position:absolute; filter:blur(36px); opacity:0.18; transform:translateZ(0); }
+.neon-orb.cyan { width:420px; height:420px; left:-8%; top:5%; background:radial-gradient(circle, var(--neon-cyan), transparent 40%); }
+.neon-orb.magenta { width:480px; height:480px; right:-6%; bottom:-6%; background:radial-gradient(circle, var(--neon-magenta), transparent 40%); }
+
+/* ---------- NAVBAR ---------- */
+.navbar { padding:14px 18px; position:relative; z-index:40; }
+.custom-navbar {
+  display:flex; align-items:center; gap:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+.navbar-brand { color:var(--text); font-weight:800; display:flex; gap:10px; align-items:center; text-decoration:none; }
+.navbar .nav-link { color:var(--text-dim); text-decoration:none; padding:6px 10px; border-radius:8px; }
+.navbar .nav-link:hover { color:var(--text); background: rgba(255,255,255,0.02); }
+.navbar .nav-link.active { color:var(--neon-cyan); text-shadow:0 6px 18px rgba(0,230,255,0.06); }
+
+/* toggler */
+.navbar-toggler { border:1px solid rgba(255,255,255,0.06); background:transparent; color:var(--text); }
+.navbar-toggler-icon { filter: invert(1); }
+
+/* ---------- Glass cards ---------- */
+.card.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;
+  border:1px solid var(--glass-border);
+  padding:14px;
+  box-shadow: var(--glass-shadow);
+  color:var(--text);
+}
+
+/* ---------- Hero ---------- */
+.hero-section { padding:48px 0 40px 0; position:relative; z-index:10; }
+.hero-title { font-size:2.8rem; font-weight:900; line-height:1.02; margin:0 0 8px 0; color:var(--text); }
+.hero-title.gradient {
+  background-image: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+  text-shadow: 0 12px 36px rgba(0,0,0,0.6);
+}
+.hero-sub { color:var(--text-dim); margin:0 0 18px 0; }
+
+/* CTA */
+.btn-primary { background: linear-gradient(90deg, rgba(0,230,255,0.10), rgba(255,62,207,0.06)); border:1px solid rgba(0,230,255,0.14); color:#042; font-weight:800; }
+.btn-outline-light { color:var(--text); border:1px solid rgba(255,255,255,0.06); }
+
+/* ---------- PARKING GRID / SPOT ---------- */
+.parking-map { display:flex; gap:16px; flex-wrap:wrap; margin-top:12px; }
+.spot {
+  width:100%; max-width:340px; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03);
+  transition: transform .16s ease, box-shadow .18s ease;
+}
+.spot:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+.spot-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.spot-title { font-weight:800; color:var(--text); }
+.spot-area { color:var(--muted); font-size:0.9rem; }
+.spot-details { display:flex; gap:12px; color:var(--muted); font-size:0.92rem; }
+
+/* status pill */
+.status-pill { padding:6px 10px; border-radius:999px; font-weight:800; font-size:0.82rem; display:inline-block; }
+.spot.available { border:2px solid rgba(0,255,156,0.10); box-shadow: 0 10px 40px rgba(0,255,156,0.04); }
+.spot.available .status-pill { background: linear-gradient(90deg, rgba(0,255,156,0.16), rgba(0,200,150,0.06)); color:#052a20; }
+.spot.reserved { border:2px solid rgba(255,212,77,0.12); box-shadow: 0 10px 40px rgba(255,212,77,0.04); }
+.spot.reserved .status-pill { background: linear-gradient(90deg, rgba(255,212,77,0.16), rgba(255,190,40,0.06)); color:#3b2b00; }
+.spot.occupied { border:2px solid rgba(255,90,117,0.12); box-shadow: 0 10px 40px rgba(255,90,117,0.04); opacity:0.98; }
+.spot.occupied .status-pill { background: linear-gradient(90deg, rgba(255,90,117,0.16), rgba(255,60,90,0.04)); color:#2b0008; }
+
+/* price */
+.price-badge { font-weight:900; padding:6px 10px; border-radius:10px; background: rgba(0,0,0,0.45); color:var(--text); }
+
+/* buttons */
+.btn-compact { padding:8px 12px; border-radius:10px; font-weight:800; }
+
+/* ---------- TABLE / LIST VIEW (dark table) ---------- */
+.table { border-collapse: separate; border-spacing:0; background: rgba(255,255,255,0.02); border-radius:10px; overflow:hidden; }
+.table thead th { background: linear-gradient(90deg, rgba(0,0,0,0.22), rgba(255,255,255,0.01)); color:rgba(122,215,255,1); font-weight:700; border-bottom:1px solid rgba(255,255,255,0.04); }
+.table tbody td { color:var(--text); border-bottom:1px solid rgba(255,255,255,0.02); }
+.table tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+/* badges override */
+.badge.bg-warning.text-dark { color:#071025 !important; font-weight:700; }
+
+/* small muted text */
+.small-muted { color:var(--muted); }
+
+/* ---------- Headings safety (force visible) ---------- */
+.dark-theme h1, .dark-theme h2, .dark-theme h3, .dark-theme h4, .dark-theme h5 {
+  color: var(--text) !important; -webkit-text-fill-color: var(--text) !important; text-shadow:0 6px 18px rgba(0,0,0,0.55);
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 992px) {
+  .parking-map .spot { width: calc(50% - 12px); }
+}
+@media (max-width: 600px) {
+  .hero-title { font-size:1.6rem; }
+  .parking-map .spot { width: 100%; max-width:100%; }
+}
+/* ---------- FORCED DARK THEME OVERRIDES (paste at end of assets/css/style.css) ---------- */
+/* Uses --text / --muted fallback tokens; will force dark panels & light text everywhere */
+
+/* fallback tokens if not defined */
+:root {
+  --sp-text:       var(--text, #eaf6ff);
+  --sp-muted:      var(--muted, #9fb0c3);
+  --sp-panel:      rgba(255,255,255,0.02);
+  --sp-panel-2:    rgba(255,255,255,0.015);
+  --sp-border:     rgba(255,255,255,0.04);
+}
+
+/* Make page background dark and default text light */
+html, body {
+  background: linear-gradient(180deg, #071025, #03111a) !important;
+  color: var(--sp-text) !important;
+}
+
+/* Cards / panels (including accordion items) */
+.card, .accordion-item, .accordion-button, .accordion-body, .card.glass, .reservation-card {
+  background: linear-gradient(180deg, var(--sp-panel-2), var(--sp-panel)) !important;
+  color: var(--sp-text) !important;
+  border: 1px solid var(--sp-border) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6) !important;
+}
+
+/* Accordion header button (collapsed + expanded) */
+.accordion-button {
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)) !important;
+  color: var(--sp-text) !important;
+  border: 1px solid rgba(255,255,255,0.03) !important;
+}
+
+/* When accordion is expanded the body should be dark too */
+.accordion-collapse .accordion-body {
+  background: linear-gradient(180deg, rgba(0,0,0,0.03), rgba(255,255,255,0.01)) !important;
+  color: var(--sp-muted) !important;
+}
+
+/* Force any inline white backgrounds used by Bootstrap */
+.accordion .accordion-item .accordion-button:not(.collapsed) {
+  background: linear-gradient(90deg, rgba(0,0,0,0.04), rgba(255,255,255,0.01)) !important;
+}
+
+/* Table rows and headers (if used inside help) */
+.table, .table thead th, .table tbody td {
+  background: transparent !important;
+  color: var(--sp-text) !important;
+  border-color: rgba(255,255,255,0.03) !important;
+}
+
+/* Links & small text */
+a { color: var(--sp-text) !important; }
+.small-muted, .accordion-body, p, li { color: var(--sp-muted) !important; }
+
+/* Navbar */
+.custom-navbar, .custom-navbar .nav-link, .custom-navbar .navbar-brand {
+  background: transparent !important;
+  color: var(--sp-text) !important;
+}
+
+/* Ensure badges / buttons are readable */
+.badge, .btn, .btn-outline-light, .btn-primary, .paid-badge {
+  color: inherit !important;
+}
+
+/* Last-resort: if something still forces white bg inline */
+[style*="background: #fff"], [style*="background:#fff"], [style*="background: white"] {
+  background: transparent !important;
+  color: var(--sp-text) !important;
+}
+
+/* Accessibility: important contrast for headings */
+h1,h2,h3,h4,h5 { color: var(--sp-text) !important; -webkit-text-fill-color: var(--sp-text) !important; }
+

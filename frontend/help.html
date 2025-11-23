@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" ng-app="parkingApp">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Parking — Help & FAQ</title>
+
+  <!-- Preferred external CSS (kept) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Inline safety CSS: forces dark bg + light text and ensures navbar visible -->
+  <style>
+    :root{
+      --bg:#071025;
+      --panel: rgba(255,255,255,0.02);
+      --text:#eaf6ff;
+      --muted:#9fb0c3;
+      --accent:#00e6ff;
+      --neon-magenta:#ff3ecf;
+    }
+
+    /* Page base - guaranteed high contrast fallback */
+    html,body{height:100%; margin:0; padding:0; font-family:Inter,system-ui,Arial,Helvetica; background: linear-gradient(180deg,var(--bg), #03111a); color:var(--text); -webkit-font-smoothing:antialiased;}
+    .container { max-width:1100px; margin:20px auto; padding:0 16px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Navbar fallback */
+    .custom-navbar { display:flex; align-items:center; gap:12px; padding:12px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-bottom:1px solid rgba(255,255,255,0.04); }
+    .navbar-brand { color:var(--text); font-weight:800; }
+    .nav-links { margin-left:auto; display:flex; gap:8px; align-items:center; }
+    .nav-links a { color:var(--text); padding:6px 10px; border-radius:8px; }
+    .nav-links a.active { color:var(--accent); font-weight:700; text-decoration:underline; }
+
+    /* Card / panels */
+    .card { background: var(--panel); border:1px solid rgba(255,255,255,0.04); border-radius:12px; padding:16px; margin-bottom:14px; box-shadow: 0 10px 30px rgba(3,12,20,0.6); }
+    h1,h2,h3,h4 { color:var(--text); margin:0 0 8px 0; }
+    p, .small-muted { color:var(--muted); margin:0 0 8px 0; }
+
+    /* Accordion tweaks */
+    .accordion-button { background: transparent; color:var(--text); border:1px solid rgba(255,255,255,0.03); }
+    .accordion-body { background: rgba(255,255,255,0.01); color:var(--muted); }
+
+    /* Emphasized inline labels */
+    .kbd { background: rgba(255,255,255,0.03); padding:4px 8px; border-radius:6px; color:var(--text); font-weight:700; }
+
+    /* Visible diagnostic if main CSS didn't load */
+    #css-warning { display:none; margin-bottom:12px; padding:10px; border-radius:8px; background:#fff3cd; color:#5b3d00; border:1px solid #ffeeba; }
+    /* Ensure Help link visible on pages with other navbars */
+    .force-nav-visible .nav-link, .force-nav-visible .navbar-brand { color:var(--text) !important; }
+  </style>
+
+  <!-- small script to detect if theme CSS loaded; show a warning if not -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      setTimeout(function(){
+        const cs = getComputedStyle(document.body);
+        const neon = cs.getPropertyValue('--neon-cyan') || cs.getPropertyValue('--neon-magenta') || '';
+        if(!neon || neon.trim() === '') {
+          const w = document.getElementById('css-warning');
+          if(w) w.style.display = 'block';
+        }
+      }, 250);
+    });
+  </script>
+</head>
+
+<body class="dark-theme force-nav-visible">
+  <!-- NAVBAR -->
+  <header class="custom-navbar" role="banner">
+    <a class="navbar-brand fw-bold" href="index.html">🚗 Smart Parking</a>
+
+
+    <nav class="nav-links" role="navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="parking.html">Find Parking</a>
+      <a href="reservations.html">My Reservations</a>
+      <a href="help.html" class="active" aria-current="page">Help</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container" role="main" aria-labelledby="help-title">
+    <div id="css-warning" role="alert">
+      Theme CSS (assets/css/style.css) may not have loaded correctly. Page uses fallback styles so content remains readable. Check DevTools → Network.
+    </div>
+
+    <div class="card" id="help-top">
+      <h1 id="help-title">Help &amp; Parking FAQ</h1>
+      <p class="small-muted">Quick, actionable answers for the most common parking tasks — reserving, paying, cancelling and understanding spot statuses.</p>
+    </div>
+
+    <!-- FAQ accordion: parking-specific -->
+    <div class="card">
+      <h2 style="margin-bottom:10px;">Frequently Asked Questions</h2>
+
+      <div class="accordion" id="faq">
+
+        <!-- Reserve -->
+        <div class="accordion-item mb-2">
+          <h2 class="accordion-header" id="q-reserve">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a-reserve" aria-expanded="false" aria-controls="a-reserve">
+              How do I reserve a parking spot?
+            </button>
+          </h2>
+          <div id="a-reserve" class="accordion-collapse collapse" aria-labelledby="q-reserve" data-bs-parent="#faq">
+            <div class="accordion-body">
+              1. Open <strong>Find Parking</strong> and use filters (Area / Distance).<br>
+              2. Choose a spot card labelled <span class="kbd">Available</span> and click <span class="kbd">Reserve</span>. You must be logged in — use <a href="login.html">Login</a> if asked.<br>
+              3. Reservation appears under <a href="reservations.html">My Reservations</a>. It is held locally in your browser until you cancel or the reservation expires (demo: localStorage).
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="accordion-item mb-2">
+          <h2 class="accordion-header" id="q-payment">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a-payment" aria-expanded="false" aria-controls="a-payment">
+              How do I pay for a reservation?
+            </button>
+          </h2>
+          <div id="a-payment" class="accordion-collapse collapse" aria-labelledby="q-payment" data-bs-parent="#faq">
+            <div class="accordion-body">
+              1. Open <a href="reservations.html">My Reservations</a>. Click the <span class="kbd">Pay</span> button next to the reservation you want to confirm.<br>
+              2. The demo opens a client-side payment page (`payment.html`) that validates card fields (Luhn check) and simulates a charge — this is for demo only and does NOT charge real cards.<br>
+              3. After simulated payment the reservation will show <strong>Paid</strong> on the reservations page with a payment reference and timestamp.
+            </div>
+          </div>
+        </div>
+
+        <!-- Cancel -->
+        <div class="accordion-item mb-2">
+          <h2 class="accordion-header" id="q-cancel">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a-cancel" aria-expanded="false" aria-controls="a-cancel">
+              How can I cancel a reservation?
+            </button>
+          </h2>
+          <div id="a-cancel" class="accordion-collapse collapse" aria-labelledby="q-cancel" data-bs-parent="#faq">
+            <div class="accordion-body">
+              On <a href="reservations.html">My Reservations</a> click <span class="kbd">Cancel</span> next to the reservation. The reservation will be removed from localStorage and the spot becomes available again. If you already paid (demo), cancelling does not automatically refund — refunds are handled by payment provider in production integrations.
+            </div>
+          </div>
+        </div>
+
+        <!-- Status meanings -->
+        <div class="accordion-item mb-2">
+          <h2 class="accordion-header" id="q-status">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a-status" aria-expanded="false" aria-controls="a-status">
+              What do <span class="kbd">Available</span>, <span class="kbd">Reserved</span>, and <span class="kbd">Occupied</span> mean?
+            </button>
+          </h2>
+          <div id="a-status" class="accordion-collapse collapse" aria-labelledby="q-status" data-bs-parent="#faq">
+            <div class="accordion-body">
+              • <strong>Available</strong>: The spot is free to reserve and park. <br>
+              • <strong>Reserved</strong>: Someone (you or another user) has reserved the spot; it is held for that reservation. <br>
+              • <strong>Occupied</strong>: A vehicle is currently in the spot — it cannot be reserved until it is vacated. <br>
+              The UI uses color-coded pills: green for Available, yellow for Reserved, red for Occupied — these appear both on cards and in the List View badges.
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="accordion-item mb-2">
+          <h2 class="accordion-header" id="q-price">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a-price" aria-expanded="false" aria-controls="a-price">
+              How is price calculated? Are there hidden fees?
+            </button>
+          </h2>
+          <div id="a-price" class="accordion-collapse collapse" aria-labelledby="q-price" data-bs-parent="#faq">
+            <div class="accordion-body">
+              The demo shows an hourly price on each spot card (e.g., ₹40/hr). There are no hidden fees in the demo. In a real deployment, pricing, taxes, and gateway fees should be shown on the checkout/receipt screen (and be handled by the payment provider).
+            </div>
+          </div>
+        </div>
+
+        <!-- Refunds -->
+        <div class="accordion-item mb-2">
+          <h2 class="accordion-header" id="q-refund">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a-refund" aria-expanded="false" aria-controls="a-refund">
+              I paid but need a refund — how does that work?
+            </button>
+          </h2>
+          <div id="a-refund" class="accordion-collapse collapse" aria-labelledby="q-refund" data-bs-parent="#faq">
+            <div class="accordion-body">
+              In this demo the payment is simulated and refunds are not processed. For production, refunds must be handled by your payment provider (Stripe/Razorpay/PayPal) and your backend should expose a refund API. Always show refund policies before charging customers.
+            </div>
+          </div>
+        </div>
+
+        <!-- Receipts -->
+        <div class="accordion-item mb-2">
+          <h2 class="accordion-header" id="q-receipt">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a-receipt" aria-expanded="false" aria-controls="a-receipt">
+              How do I get a receipt?
+            </button>
+          </h2>
+          <div id="a-receipt" class="accordion-collapse collapse" aria-labelledby="q-receipt" data-bs-parent="#faq">
+            <div class="accordion-body">
+              After a successful payment the Reservations page shows a payment reference and timestamp. Click the Pay/Receipt button (or open the payment page) to view the receipt. For production, generate a server-side receipt (PDF) and email it to the user.
+            </div>
+          </div>
+        </div>
+
+        <!-- Map & availability -->
+        <div class="accordion-item mb-2">
+          <h2 class="accordion-header" id="q-map">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a-map" aria-expanded="false" aria-controls="a-map">
+              Can I see spots on a map and filter by distance?
+            </button>
+          </h2>
+          <div id="a-map" class="accordion-collapse collapse" aria-labelledby="q-map" data-bs-parent="#faq">
+            <div class="accordion-body">
+              Yes — the Finder page includes a map-like grid and filters for Max Distance. Use the <span class="kbd">Max distance</span> slider to limit results. In a real app you could integrate Leaflet/Google Maps for geographic pins and routing.
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy -->
+        <div class="accordion-item mb-2">
+          <h2 class="accordion-header" id="q-privacy">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a-privacy" aria-expanded="false" aria-controls="a-privacy">
+              Where is my data stored and is it private?
+            </button>
+          </h2>
+          <div id="a-privacy" class="accordion-collapse collapse" aria-labelledby="q-privacy" data-bs-parent="#faq">
+            <div class="accordion-body">
+              This demo stores reservations and user info in your browser's <strong>localStorage</strong>. Data does not leave your machine. In production you should use a secure backend with authentication and encrypted storage.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+
+    <!-- Contact CTA -->
+    <div class="card">
+      <h2>Need more help?</h2>
+      <p class="small-muted">If you still need assistance, use the Contact page or paste the DevTools Network/Console output here and I will point the exact fix.</p>
+      <div class="d-flex gap-2">
+        <a class="btn btn-primary" href="contact.html">Contact Support</a>
+        <a class="btn btn-outline-light" href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <footer style="text-align:center; padding:18px; color:var(--muted);">
+    <small>© Smart Parking — Park Smarter</small>
+  </footer>
+
+  <!-- Bootstrap JS (accordion) + tiny script to highlight nav link -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function(){
+      // Highlight current nav link (file-based)
+      const file = window.location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('.nav-links a').forEach(a=>{
+        const href = (a.getAttribute('href') || '').split('/').pop();
+        if(href === file) a.classList.add('active');
+      });
+    })();
+  </script>
+</body>
+</html>
